@@ -50,9 +50,7 @@ function stripBase(path: string): string {
     : path;
 }
 
-if (!clerkPubKey) {
-  throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY");
-}
+const pagesPreview = import.meta.env.VITE_PAGES_PREVIEW === "true";
 
 const clerkAppearance = {
   theme: shadcn,
@@ -271,6 +269,10 @@ function ClerkProviderWithRoutes() {
 }
 
 function App() {
+  if (pagesPreview) {
+    return <WouterRouter base={basePath}><div role="status" className="bg-amber-950 text-amber-100 text-center p-3 text-sm">Frontend preview only — authentication and deployment services are unavailable.</div><div inert><Landing /></div></WouterRouter>;
+  }
+  if (!clerkPubKey) throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY");
   return (
     <WouterRouter base={basePath}>
       <ClerkProviderWithRoutes />
