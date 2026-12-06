@@ -34,6 +34,8 @@ jobs:
           VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
           VITE_CLERK_PROXY_URL: ${{ vars.VITE_CLERK_PROXY_URL }}
         run: pnpm --filter @workspace/deployify build
+      - name: Add SPA fallback for client-side routes
+        run: node artifacts/deployify/scripts/pages-fallback.mjs
       - name: Verify preview output
         run: |
           test -s artifacts/deployify/dist/public/index.html
