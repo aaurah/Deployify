@@ -270,7 +270,7 @@ function ClerkProviderWithRoutes() {
 
 function App() {
   if (pagesPreview) {
-    return <WouterRouter base={basePath}><div role="status" className="bg-amber-950 text-amber-100 text-center p-3 text-sm">Frontend preview only — authentication and deployment services are unavailable.</div><div inert><Landing /></div></WouterRouter>;
+    return <WouterRouter base={basePath}><div role="status" className="bg-amber-950 text-amber-100 text-center p-3 text-sm">Frontend preview only — authentication and deployment services are unavailable.</div><Switch><Route path="/" component={Landing} /><Route><div className="min-h-screen bg-slate-950 text-slate-100 p-8"><h1 className="text-2xl font-bold">Deployify account access</h1><p className="my-4">Sign in and registration require a configured Clerk instance and hosted API. This GitHub Pages preview cannot authenticate or deploy projects yet.</p><a className="text-indigo-400 underline" href={`${basePath}/`}>Return to homepage</a></div></Route></Switch></WouterRouter>;
   }
   if (!clerkPubKey) throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY");
   return (
