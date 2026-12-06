@@ -31,8 +31,12 @@ jobs:
       - name: Build Deployify frontend
         env:
           BASE_PATH: /Deployify/
-          VITE_PAGES_PREVIEW: 'true'
-        run: pnpm --filter @workspace/deployify build
+          VITE_PAGES_PREVIEW: 'false'
+          VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
+          VITE_CLERK_PROXY_URL: ${{ vars.VITE_CLERK_PROXY_URL }}
+        run: |
+          case "$VITE_CLERK_PUBLISHABLE_KEY" in pk_test_*|pk_live_*) ;; *) echo '::error::Missing or invalid Clerk publishable key repository variable'; exit 1;; esac
+          pnpm --filter @workspace/deployify build
       - name: Add SPA fallback for client-side routes
         run: node artifacts/deployify/scripts/pages-fallback.mjs
       - name: Verify preview output
