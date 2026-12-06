@@ -28,19 +28,10 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Validate preview authentication configuration
-        env:
-          VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
-        run: |
-          if [ -z "$VITE_CLERK_PUBLISHABLE_KEY" ]; then
-            echo "::error::Set VITE_CLERK_PUBLISHABLE_KEY in GitHub Actions repository variables before deploying."
-            exit 1
-          fi
       - name: Build Deployify frontend
         env:
           BASE_PATH: /Deployify/
-          VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
-          VITE_CLERK_PROXY_URL: ${{ vars.VITE_CLERK_PROXY_URL }}
+          VITE_PAGES_PREVIEW: 'true'
         run: pnpm --filter @workspace/deployify build
       - name: Add SPA fallback for client-side routes
         run: node artifacts/deployify/scripts/pages-fallback.mjs
@@ -49,6 +40,8 @@ jobs:
           test -s artifacts/deployify/dist/public/index.html
           test -s artifacts/deployify/dist/public/404.html
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: artifacts/deployify/dist/public
